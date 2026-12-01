@@ -1,4 +1,7 @@
 Customer Review Sentiment Analyzer
+
+
+
 What it does
 Samples 3% of the Kaggle training file at random: 108,000 reviews, random_state=42.
 Joins each review's title and text, lowercases it and removes HTML tags, links and symbols. The notebook also prints the count of missing values and duplicated reviews.
@@ -9,6 +12,8 @@ Fits the final model on all the training reviews with the best C and scores it o
 Choosing the algorithm
 I tuned three models, Logistic Regression, Naive Bayes and a linear SVM, and had to keep one. On the validation set they scored 0.8935, 0.8424 and 0.8951 in that order, which ruled out Naive Bayes.
 The other two were too close to call. The 0.0016 difference between them is under the standard error of a single accuracy figure on 17,280 reviews, about 0.0024. The choice followed a rule fixed before the results were known: if two validation scores are less than 0.005 apart, take the model with the smaller gap between training and validation accuracy. That gap is 0.0332 for Logistic Regression and 0.0538 for the SVM, so Logistic Regression won :). 
+
+
 The best C is 0.001. Training accuracy is 0.9255 and test accuracy is 0.8977, a gap of 0.0278.
 
 
